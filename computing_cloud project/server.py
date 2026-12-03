@@ -515,5 +515,5 @@ def check_database():
 
 if __name__ == "__main__":
     check_database()
-    print("Faculty of Science portal: http://%s:%s" % (HOST, PORT))
+    print("Mohamed Bougara University portal: http://%s:%s" % (HOST, PORT))
     ThreadingHTTPServer((HOST, PORT), FacultyHandler).serve_forever()

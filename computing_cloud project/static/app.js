@@ -32,10 +32,10 @@ const translations = {
     departmentAnnouncement: "Annonce départementale",
     noAnnouncements: "Aucune annonce dans cette catégorie pour le moment.",
     noDepartments: "Les départements seront bientôt disponibles.",
-    footer: "Faculté des Sciences",
+    footer: "Université Mohamed Bougara",
     showAll: "Voir toutes",
-    heroKicker: "FACULTÉ DES SCIENCES · UNIVERSITÉ DE BOUMERDÈS",
-    heroWelcome: "Bienvenue à la Faculté<br><em>des Sciences</em>",
+    heroKicker: "UNIVERSITÉ MOHAMED BOUGARA · BOUMERDÈS",
+    heroWelcome: "Bienvenue à l'<em>Université Mohamed Bougara</em>",
     heroDescription: "Consultez les annonces et retrouvez les informations de nos départements.",
     heroAnnouncementsButton: "Voir les annonces",
     heroDepartmentsButton: "Nos départements",
@@ -72,8 +72,8 @@ const translations = {
     announcementDeleted: "Annonce supprimée.",
     departmentUpdated: "Département enregistré.",
     departmentDeleted: "Département supprimé.",
-    brandTitle: "FACULTÉ DES SCIENCES",
-    brandSubtitle: "UNIVERSITÉ DE BOUMERDÈS",
+    brandTitle: "UNIVERSITÉ MOHAMED BOUGARA",
+    brandSubtitle: "BOUMERDÈS",
     detailHome: "Accueil",
     detailAnnouncements: "Annonces",
     detailDepartments: "Départements",
@@ -110,10 +110,10 @@ const translations = {
     departmentAnnouncement: "Department announcement",
     noAnnouncements: "No announcements are available in this category.",
     noDepartments: "Department information will be available soon.",
-    footer: "Faculty of Science",
+    footer: "Mohamed Bougara University",
     showAll: "View all",
-    heroKicker: "FACULTY OF SCIENCE · UNIVERSITY OF BOUMERDES",
-    heroWelcome: "Welcome to the Faculty<br><em>of Science</em>",
+    heroKicker: "MOHAMED BOUGARA UNIVERSITY · BOUMERDES",
+    heroWelcome: "Welcome to <em>Mohamed Bougara University</em>",
     heroDescription: "Find faculty announcements and information about our departments.",
     heroAnnouncementsButton: "View announcements",
     heroDepartmentsButton: "Our departments",
@@ -150,8 +150,8 @@ const translations = {
     announcementDeleted: "Announcement deleted.",
     departmentUpdated: "Department saved.",
     departmentDeleted: "Department deleted.",
-    brandTitle: "FACULTY OF SCIENCE",
-    brandSubtitle: "UNIVERSITY OF BOUMERDES",
+    brandTitle: "MOHAMED BOUGARA UNIVERSITY",
+    brandSubtitle: "BOUMERDES",
     detailHome: "Home",
     detailAnnouncements: "Announcements",
     detailDepartments: "Departments",
@@ -273,6 +273,7 @@ function renderDepartmentCards() {
 function renderRoutePage() {
   const home = document.querySelector("#home-content");
   const detail = document.querySelector("#detail-view");
+  const text = translations[language];
   const announcementRoute = window.location.pathname.match(/^\/announcements(?:\/(\d+))?\/?$/);
   const departmentRoute = window.location.pathname.match(/^\/departments(?:\/(\d+))?\/?$/);
   const navLinks = document.querySelectorAll(".main-nav a");
@@ -287,13 +288,12 @@ function renderRoutePage() {
   if (!announcementRoute && !departmentRoute) {
     home.hidden = false;
     detail.hidden = true;
-    document.title = "Faculté des Sciences | Université de Boumerdès";
+    document.title = `${text.footer} | Boumerdès`;
     return;
   }
 
   home.hidden = true;
   detail.hidden = false;
-  const text = translations[language];
   const breadcrumb = (section) => `
     <nav class="detail-breadcrumb" aria-label="Breadcrumb">
       <a href="/">${escapeHtml(text.detailHome)}</a><span aria-hidden="true">/</span>
@@ -308,7 +308,7 @@ function renderRoutePage() {
         <h1>${escapeHtml(text.allAnnouncements)}</h1>
         <div class="announcement-grid detail-announcements">${renderAnnouncementCards(announcements)}</div>
       </section>`;
-    document.title = `${text.allAnnouncements} | Faculté des Sciences`;
+    document.title = `${text.allAnnouncements} | ${text.footer}`;
     return;
   }
 
@@ -320,7 +320,7 @@ function renderRoutePage() {
         <h1>${escapeHtml(text.allDepartments)}</h1>
         <div class="department-grid detail-departments">${renderDepartmentCards()}</div>
       </section>`;
-    document.title = `${text.allDepartments} | Faculté des Sciences`;
+    document.title = `${text.allDepartments} | ${text.footer}`;
     return;
   }
 
@@ -328,7 +328,7 @@ function renderRoutePage() {
     const item = announcements.find((entry) => entry.id === Number(announcementRoute[1]));
     if (!item) {
       detail.innerHTML = `<section class="detail-page">${breadcrumb("announcements")}<p class="empty-state">${escapeHtml(text.notFound)}</p></section>`;
-      document.title = `${text.notFound} | Faculté des Sciences`;
+      document.title = `${text.notFound} | ${text.footer}`;
       return;
     }
     const department = departments.find((entry) => entry.id === item.department_id);
@@ -344,14 +344,14 @@ function renderRoutePage() {
         ${department ? `<a class="detail-related-link" href="/departments/${department.id}">${escapeHtml(text.detailDepartments)} · ${escapeHtml(department.name)} <span aria-hidden="true">→</span></a>` : ""}
         <a class="detail-back" href="/announcements">${escapeHtml(text.backToAnnouncements)}</a>
       </article>`;
-    document.title = `${item.title} | Faculté des Sciences`;
+    document.title = `${item.title} | ${text.footer}`;
     return;
   }
 
   const department = departments.find((entry) => entry.id === Number(departmentRoute[1]));
   if (!department) {
     detail.innerHTML = `<section class="detail-page">${breadcrumb("departments")}<p class="empty-state">${escapeHtml(text.notFound)}</p></section>`;
-    document.title = `${text.notFound} | Faculté des Sciences`;
+    document.title = `${text.notFound} | ${text.footer}`;
     return;
   }
   const departmentAnnouncements = announcements.filter((item) => item.department_id === department.id);
@@ -369,7 +369,7 @@ function renderRoutePage() {
       </div>
       <a class="detail-back" href="/departments">${escapeHtml(text.backToDepartments)}</a>
     </section>`;
-  document.title = `${department.name} | Faculté des Sciences`;
+  document.title = `${department.name} | ${text.footer}`;
 }
 
 function renderDepartmentOptions() {

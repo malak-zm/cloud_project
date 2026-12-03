@@ -1,6 +1,6 @@
-# Faculté des Sciences — portail
+# Université Mohamed Bougara — portail
 
-Portail public responsive de la Faculté des Sciences de l'Université de Boumerdès. Il affiche un diaporama, les annonces générales et départementales, ainsi que les départements du fichier PostgreSQL fourni.
+Portail public responsive de l'Université Mohamed Bougara de Boumerdès. Il affiche un diaporama, les annonces générales et départementales, ainsi que les départements du fichier PostgreSQL fourni.
 
 ## Installation
 
